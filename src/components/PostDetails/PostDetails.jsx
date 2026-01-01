@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { api } from "../../api";
+import Comment from "../Comment/Comment";
 
 export default function PostDetails() {
   const { id } = useParams();
@@ -32,10 +33,10 @@ export default function PostDetails() {
         </time>
         <p>{post.content}</p>
       </article>
-      <section>
+      <section aria-label="Comments">
         <h2>Comments</h2>
         {post.comments.map((comment) => (
-          <p key={comment.id}>{comment.content}</p>
+          <Comment key={comment.id} comment={comment} />
         ))}
       </section>
     </div>
