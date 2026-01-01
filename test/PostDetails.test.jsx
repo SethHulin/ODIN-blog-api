@@ -38,3 +38,13 @@ test("comments show author, date, content", async () => {
   expect(commentSection).toHaveTextContent(/2024/);
   expect(commentSection).toHaveTextContent(/great post!/i);
 });
+
+test("comment form appears for authenticated users", async () => {
+  localStorage.setItem("token", "fake-token");
+  api.posts.getById.mockResolvedValue(mockPosts[0]);
+
+  renderAtRoute("/posts/1");
+
+  expect(await screen.findByLabelText(/add a comment/i)).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /submit/i })).toBeInTheDocument();
+});
