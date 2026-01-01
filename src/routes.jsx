@@ -5,7 +5,10 @@ const routes = [
   {
     path: "/",
     element: <App />,
-    children: [{ index: true, element: <Home /> }],
+    children: [
+      { index: true, element: <Home /> },
+      { path: "posts/:id", element: <div>Post Detail Placeholder</div> },
+    ],
   },
 ];
 
