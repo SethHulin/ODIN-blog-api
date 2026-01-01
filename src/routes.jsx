@@ -1,5 +1,6 @@
 import App from "./App";
 import Home from "./components/Home/Home";
+import PostDetails from "./components/PostDetails/PostDetails";
 
 const routes = [
   {
@@ -7,7 +8,7 @@ const routes = [
     element: <App />,
     children: [
       { index: true, element: <Home /> },
-      { path: "posts/:id", element: <div>Post Detail Placeholder</div> },
+      { path: "posts/:id", element: <PostDetails /> },
     ],
   },
 ];

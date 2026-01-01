@@ -1,0 +1,35 @@
+import { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
+import { api } from "../../api";
+
+export default function PostDetails() {
+  const { id } = useParams();
+  const [post, setPost] = useState(null);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    async function fetchPost() {
+      try {
+        setPost(await api.posts.getById(id));
+      } catch (err) {
+        setError(err.message);
+      }
+    }
+
+    fetchPost();
+  }, [id]);
+
+  if (error) return <p>Error: {error}</p>;
+  if (!post) return <p>Loading...</p>;
+
+  return (
+    <article>
+      <h1>{post.title}</h1>
+      <p>{post.author.username}</p>
+      <time dateTime={post.createdAt.toISOString()}>
+        {post.createdAt.toLocaleDateString()}
+      </time>
+      <p>{post.content}</p>
+    </article>
+  );
+}
