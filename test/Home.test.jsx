@@ -2,6 +2,7 @@ import { test, expect, vi } from "vitest";
 import { screen } from "@testing-library/react";
 import { renderAtRoute } from "./utils/testHelpers";
 import userEvent from "@testing-library/user-event";
+import { api } from "../src/api";
 
 vi.mock("../src/api/index.js");
 
@@ -61,4 +62,12 @@ test("loading state displays while fetching posts", async () => {
 
   expect(screen.getByText(/loading/i)).toBeInTheDocument();
   await screen.findByRole("heading", { name: /home/i });
+});
+
+test("error state displays on fetch failure", async () => {
+  api.posts.getAll.mockRejectedValueOnce(new Error("Failed to fetch posts"));
+
+  renderAtRoute("/");
+
+  expect(await screen.findByText(/failed to fetch posts/i)).toBeInTheDocument();
 });
