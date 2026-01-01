@@ -85,3 +85,25 @@ test("submitting comment calls API and adds to list", async () => {
   });
   expect(await screen.findByText(/my new comment/i)).toBeInTheDocument();
 });
+
+test("comment form clears after successful submission", async () => {
+  const user = userEvent.setup();
+  localStorage.setItem("token", "fake-token");
+  api.posts.getById.mockResolvedValue(mockPosts[0]);
+  api.comments.create.mockResolvedValue({
+    id: 99,
+    content: "My new comment",
+    createdAt: new Date(),
+    author: { username: "testuser" },
+    authorId: 1,
+  });
+
+  renderAtRoute("/posts/1");
+
+  const textarea = await screen.findByLabelText(/add a comment/i);
+  await user.type(textarea, "My new comment");
+  await user.click(screen.getByRole("button", { name: /submit/i }));
+
+  await screen.findByText(/my new comment/i);
+  expect(screen.getByLabelText(/add a comment/i)).toHaveValue("");
+});
