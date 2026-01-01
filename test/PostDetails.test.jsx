@@ -16,3 +16,11 @@ test("post detail page displays full post content", async () => {
   expect(await screen.findByText(/content of first post/i)).toBeInTheDocument();
   expect(await screen.findByText(/author1/i)).toBeInTheDocument();
 });
+
+test("post detail page displays list of comments", async () => {
+  api.posts.getById.mockResolvedValue(mockPosts[0]);
+
+  renderAtRoute("/posts/1");
+
+  expect(await screen.findByText(/great post!/i)).toBeInTheDocument();
+});
