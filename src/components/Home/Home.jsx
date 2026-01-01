@@ -31,13 +31,17 @@ export default function Home() {
   return (
     <main>
       <h1>Home</h1>
-      <ul>
-        {posts.map((post) => (
-          <li key={post.id}>
-            <PostItem post={post} />
-          </li>
-        ))}
-      </ul>
+      {posts.length === 0 ? (
+        <p>No posts yet</p>
+      ) : (
+        <ul>
+          {posts.map((post) => (
+            <li key={post.id}>
+              <PostItem post={post} />
+            </li>
+          ))}
+        </ul>
+      )}
     </main>
   );
 }

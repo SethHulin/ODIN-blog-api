@@ -71,3 +71,11 @@ test("error state displays on fetch failure", async () => {
 
   expect(await screen.findByText(/failed to fetch posts/i)).toBeInTheDocument();
 });
+
+test("empty state when no posts exist", async () => {
+  api.posts.getAll.mockResolvedValueOnce([]);
+
+  renderAtRoute("/");
+
+  expect(await screen.findByText(/no posts yet/i)).toBeInTheDocument();
+});
