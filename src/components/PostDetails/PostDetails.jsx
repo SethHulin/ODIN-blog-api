@@ -23,6 +23,22 @@ export default function PostDetails() {
     fetchPost();
   }, [id]);
 
+  async function handleCreateComment(e) {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const content = formData.get("content");
+
+    try {
+      const newComment = await api.comments.create(id, { content });
+      setPost({
+        ...post,
+        comments: [...post.comments, newComment],
+      });
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
   if (error) return <p>Error: {error}</p>;
   if (!post) return <p>Loading...</p>;
 
@@ -38,7 +54,11 @@ export default function PostDetails() {
       </article>
       <section aria-label="Comments">
         <h2>Comments</h2>
-        {token ? <CommentForm /> : <Link to="/login">Log in to comment</Link>}
+        {token ? (
+          <CommentForm onSubmit={handleCreateComment} />
+        ) : (
+          <Link to="/login">Log in to comment</Link>
+        )}
         {post.comments.map((comment) => (
           <Comment key={comment.id} comment={comment} />
         ))}
