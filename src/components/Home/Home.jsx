@@ -10,7 +10,9 @@ export default function Home() {
     async function fetchPosts() {
       try {
         const data = await api.posts.getAll();
-        const published = data.filter((post) => post.isPublished);
+        const published = data
+          .filter((post) => post.isPublished)
+          .sort((a, b) => b.createdAt - a.createdAt);
         setPosts(published);
       } catch (err) {
         setError(err.message);
