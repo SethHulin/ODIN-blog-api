@@ -1,6 +1,7 @@
 import { describe, test, expect, vi } from "vitest";
 import { screen } from "@testing-library/react";
 import { renderAtRoute } from "./utils/testHelpers";
+import userEvent from "@testing-library/user-event";
 
 vi.mock("../src/api/index.js");
 
@@ -29,4 +30,17 @@ test("header shows username and logout when logged in", async () => {
   expect(
     await screen.findByRole("button", { name: /log out/i })
   ).toBeInTheDocument();
+});
+
+test("logout clears token and shows login links", async () => {
+  const user = userEvent.setup();
+  localStorage.setItem("token", "fake-token");
+
+  renderAtRoute("/");
+
+  await user.click(await screen.findByRole("button", { name: /log out/i }));
+
+  expect(screen.getByRole("link", { name: /log in/i })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /register/i })).toBeInTheDocument();
+  expect(localStorage.getItem("token")).toBeNull();
 });
