@@ -24,3 +24,17 @@ test("post detail page displays list of comments", async () => {
 
   expect(await screen.findByText(/great post!/i)).toBeInTheDocument();
 });
+
+test("comments show author, date, content", async () => {
+  api.posts.getById.mockResolvedValue(mockPosts[0]);
+
+  renderAtRoute("/posts/1");
+
+  const commentSection = await screen.findByRole("region", {
+    name: /comments/i,
+  });
+
+  expect(commentSection).toHaveTextContent(/commenter1/i);
+  expect(commentSection).toHaveTextContent(/2024/);
+  expect(commentSection).toHaveTextContent(/great post!/i);
+});
