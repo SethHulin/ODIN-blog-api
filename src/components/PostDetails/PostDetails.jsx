@@ -34,6 +34,7 @@ export default function PostDetails() {
         ...post,
         comments: [...post.comments, newComment],
       });
+      e.target.reset();
     } catch (err) {
       setError(err.message);
     }
