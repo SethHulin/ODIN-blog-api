@@ -1,6 +1,31 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { api } from "../../api";
+import { useAuth } from "../../hooks/useAuth";
+
 export default function Login() {
+  const navigate = useNavigate();
+  const { login } = useAuth();
+  const [error, setError] = useState(null);
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const username = formData.get("username");
+    const password = formData.get("password");
+
+    try {
+      const response = await api.auth.login(username, password);
+      login(response.token);
+      navigate("/");
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
   return (
-    <form>
+    <form onSubmit={handleSubmit}>
+      {error && <p>{error}</p>}
       <div>
         <label htmlFor="username">Username:</label>
         <input type="text" id="username" name="username" required />
