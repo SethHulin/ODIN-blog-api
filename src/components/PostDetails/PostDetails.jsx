@@ -23,13 +23,21 @@ export default function PostDetails() {
   if (!post) return <p>Loading...</p>;
 
   return (
-    <article>
-      <h1>{post.title}</h1>
-      <p>{post.author.username}</p>
-      <time dateTime={post.createdAt.toISOString()}>
-        {post.createdAt.toLocaleDateString()}
-      </time>
-      <p>{post.content}</p>
-    </article>
+    <div>
+      <article>
+        <h1>{post.title}</h1>
+        <p>{post.author.username}</p>
+        <time dateTime={post.createdAt.toISOString()}>
+          {post.createdAt.toLocaleDateString()}
+        </time>
+        <p>{post.content}</p>
+      </article>
+      <section>
+        <h2>Comments</h2>
+        {post.comments.map((comment) => (
+          <p key={comment.id}>{comment.content}</p>
+        ))}
+      </section>
+    </div>
   );
 }
