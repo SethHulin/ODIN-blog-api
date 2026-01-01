@@ -1,6 +1,7 @@
 import { test, expect, vi } from "vitest";
 import { screen } from "@testing-library/react";
 import { renderAtRoute } from "./utils/testHelpers";
+import userEvent from "@testing-library/user-event";
 
 vi.mock("../src/api/index.js");
 
@@ -41,4 +42,16 @@ test("posts are sorted newest to oldest", async () => {
 
   expect(articles[0]).toHaveTextContent(/second post/i);
   expect(articles[1]).toHaveTextContent(/first post/i);
+});
+
+test("clicking read more navigates to post detail", async () => {
+  const user = userEvent.setup();
+  renderAtRoute("/");
+
+  const links = await screen.findAllByRole("link", { name: /read more/i });
+  await user.click(links[0]);
+
+  expect(
+    screen.queryByRole("heading", { name: /home/i })
+  ).not.toBeInTheDocument();
 });
