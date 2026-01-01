@@ -55,3 +55,10 @@ test("clicking read more navigates to post detail", async () => {
     screen.queryByRole("heading", { name: /home/i })
   ).not.toBeInTheDocument();
 });
+
+test("loading state displays while fetching posts", async () => {
+  renderAtRoute("/");
+
+  expect(screen.getByText(/loading/i)).toBeInTheDocument();
+  await screen.findByRole("heading", { name: /home/i });
+});
