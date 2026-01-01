@@ -29,3 +29,16 @@ test("successful login stores token and redirects to home", async () => {
   ).toBeInTheDocument();
   expect(localStorage.getItem("token")).toBe("fake-token");
 });
+
+test("invalid credentials displays error message", async () => {
+  const user = userEvent.setup();
+  api.auth.login.mockRejectedValue(new Error("Invalid credentials"));
+
+  renderAtRoute("/login");
+
+  await user.type(screen.getByLabelText(/username/i), "testuser");
+  await user.type(screen.getByLabelText(/password/i), "wrongpassword");
+  await user.click(screen.getByRole("button", { name: /log in/i }));
+
+  expect(await screen.findByText(/invalid credentials/i)).toBeInTheDocument();
+});
