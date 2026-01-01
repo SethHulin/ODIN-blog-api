@@ -1,0 +1,18 @@
+import { test, expect, vi } from "vitest";
+import { screen } from "@testing-library/react";
+import { renderAtRoute } from "./utils/testHelpers";
+import { api, mockPosts } from "../src/api";
+
+vi.mock("../src/api/index.js");
+
+test("post detail page displays full post content", async () => {
+  api.posts.getById.mockResolvedValue(mockPosts[0]);
+
+  renderAtRoute("/posts/1");
+
+  expect(
+    await screen.findByRole("heading", { name: /first post/i })
+  ).toBeInTheDocument();
+  expect(await screen.findByText(/content of first post/i)).toBeInTheDocument();
+  expect(await screen.findByText(/author1/i)).toBeInTheDocument();
+});
