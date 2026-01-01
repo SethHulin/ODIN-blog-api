@@ -4,6 +4,7 @@ import PostItem from "../PostItem/PostItem";
 
 export default function Home() {
   const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -16,12 +17,15 @@ export default function Home() {
         setPosts(published);
       } catch (err) {
         setError(err.message);
+      } finally {
+        setLoading(false);
       }
     }
 
     fetchPosts();
   }, []);
 
+  if (loading) return <p>Loading...</p>;
   if (error) return <p>Error: {error}</p>;
 
   return (
