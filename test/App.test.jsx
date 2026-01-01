@@ -11,3 +11,12 @@ describe("App", () => {
     expect(screen.getByRole("banner")).toBeInTheDocument();
   });
 });
+
+test("header shows login/register links when logged out", async () => {
+  renderAtRoute("/");
+
+  expect(
+    await screen.findByRole("link", { name: /log in/i })
+  ).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /register/i })).toBeInTheDocument();
+});
