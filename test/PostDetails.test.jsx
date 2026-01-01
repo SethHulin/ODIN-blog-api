@@ -2,6 +2,7 @@ import { test, expect, vi } from "vitest";
 import { screen } from "@testing-library/react";
 import { renderAtRoute } from "./utils/testHelpers";
 import { api, mockPosts } from "../src/api";
+import userEvent from "@testing-library/user-event";
 
 vi.mock("../src/api/index.js");
 
@@ -57,4 +58,30 @@ test("login to comment message for unauthenticated users", async () => {
   expect(
     await screen.findByRole("link", { name: /log in to comment/i })
   ).toBeInTheDocument();
+});
+
+test("submitting comment calls API and adds to list", async () => {
+  const user = userEvent.setup();
+  localStorage.setItem("token", "fake-token");
+  api.posts.getById.mockResolvedValue(mockPosts[0]);
+  api.comments.create.mockResolvedValue({
+    id: 99,
+    content: "My new comment",
+    createdAt: new Date(),
+    author: { username: "testuser" },
+    authorId: 1,
+  });
+
+  renderAtRoute("/posts/1");
+
+  await user.type(
+    await screen.findByLabelText(/add a comment/i),
+    "My new comment"
+  );
+  await user.click(screen.getByRole("button", { name: /submit/i }));
+
+  expect(api.comments.create).toHaveBeenCalledWith("1", {
+    content: "My new comment",
+  });
+  expect(await screen.findByText(/my new comment/i)).toBeInTheDocument();
 });
