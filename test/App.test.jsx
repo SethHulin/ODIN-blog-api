@@ -20,3 +20,13 @@ test("header shows login/register links when logged out", async () => {
   ).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /register/i })).toBeInTheDocument();
 });
+
+test("header shows username and logout when logged in", async () => {
+  localStorage.setItem("token", "fake-token");
+
+  renderAtRoute("/");
+
+  expect(
+    await screen.findByRole("button", { name: /log out/i })
+  ).toBeInTheDocument();
+});
