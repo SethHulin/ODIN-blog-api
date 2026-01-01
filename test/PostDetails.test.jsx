@@ -48,3 +48,13 @@ test("comment form appears for authenticated users", async () => {
   expect(await screen.findByLabelText(/add a comment/i)).toBeInTheDocument();
   expect(screen.getByRole("button", { name: /submit/i })).toBeInTheDocument();
 });
+
+test("login to comment message for unauthenticated users", async () => {
+  api.posts.getById.mockResolvedValue(mockPosts[0]);
+
+  renderAtRoute("/posts/1");
+
+  expect(
+    await screen.findByRole("link", { name: /log in to comment/i })
+  ).toBeInTheDocument();
+});
