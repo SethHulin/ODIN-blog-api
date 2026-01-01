@@ -2,6 +2,7 @@ import App from "./App";
 import Home from "./components/Home/Home";
 import PostDetails from "./components/PostDetails/PostDetails";
 import Login from "./components/Login/Login";
+import Register from "./components/Register/Register";
 
 const routes = [
   {
@@ -11,6 +12,7 @@ const routes = [
       { index: true, element: <Home /> },
       { path: "posts/:id", element: <PostDetails /> },
       { path: "login", element: <Login /> },
+      { path: "register", element: <Register /> },
     ],
   },
 ];
