@@ -1,10 +1,13 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { api } from "../../api";
+import { useAuth } from "../../hooks/useAuth";
 import Comment from "../Comment/Comment";
+import CommentForm from "../CommentForm/CommentForm";
 
 export default function PostDetails() {
   const { id } = useParams();
+  const { token } = useAuth();
   const [post, setPost] = useState(null);
   const [error, setError] = useState(null);
 
@@ -35,6 +38,7 @@ export default function PostDetails() {
       </article>
       <section aria-label="Comments">
         <h2>Comments</h2>
+        {token && <CommentForm />}
         {post.comments.map((comment) => (
           <Comment key={comment.id} comment={comment} />
         ))}
