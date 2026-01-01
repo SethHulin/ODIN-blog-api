@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { api } from "../../api";
+import PostItem from "../PostItem/PostItem";
 
 export default function Home() {
   const [posts, setPosts] = useState([]);
@@ -27,7 +28,7 @@ export default function Home() {
       <ul>
         {posts.map((post) => (
           <li key={post.id}>
-            <h2>{post.title}</h2>
+            <PostItem post={post} />
           </li>
         ))}
       </ul>
