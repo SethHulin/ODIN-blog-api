@@ -1,16 +1,32 @@
-# React + Vite
+# Blog Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Public-facing blog for reading posts and leaving comments.
 
-Currently, two official plugins are available:
+This is the reader-facing component of a three-part blog system built for [The Odin Project](https://www.theodinproject.com/lessons/node-path-nodejs-blog-api) curriculum. It connects to the [blog API](https://github.com/cgrustas/blog-api) and complements the [admin dashboard](https://github.com/cgrustas/blog-admin).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech Stack
 
-## React Compiler
+- **Framework:** React + Vite
+- **Routing:** React Router
+- **Testing:** Vitest + React Testing Library
+- **Styling:** CSS Modules
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- **Browse Posts** - View all published blog posts, sorted newest first
+- **Read Full Posts** - Click through to see complete post content
+- **User Registration** - Create an account to participate
+- **Authentication** - Login to access commenting features
+- **Commenting** - Leave comments on posts (authenticated users only)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Skills Learned
+
+- Consuming a RESTful API from a React frontend
+- Managing JWT tokens on the client (localStorage, Authorization headers)
+- React Context API for global authentication state
+- Protected routes and conditional rendering based on auth status
+
+## Related Repositories
+
+- [blog-api](https://github.com/cgrustas/blog-api) - RESTful backend with JWT authentication
+- [blog-admin](https://github.com/cgrustas/blog-admin) - Admin dashboard for content management
