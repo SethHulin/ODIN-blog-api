@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../../api";
 import { useAuth } from "../../hooks/useAuth";
+import styles from "./Login.module.css";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -24,17 +25,31 @@ export default function Login() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      {error && <p>{error}</p>}
-      <div>
+    <form onSubmit={handleSubmit} className={styles.form}>
+      {error && <p className={styles.error}>{error}</p>}
+      <div className={styles.field}>
         <label htmlFor="username">Username:</label>
-        <input type="text" id="username" name="username" required />
+        <input
+          type="text"
+          id="username"
+          name="username"
+          required
+          className={styles.input}
+        />
       </div>
-      <div>
+      <div className={styles.field}>
         <label htmlFor="password">Password:</label>
-        <input type="password" id="password" name="password" required />
+        <input
+          type="password"
+          id="password"
+          name="password"
+          required
+          className={styles.input}
+        />
       </div>
-      <button type="submit">Log In</button>
+      <button type="submit" className={styles.button}>
+        Log In
+      </button>
     </form>
   );
 }
