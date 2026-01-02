@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { api } from "../../api";
 import PostItem from "../PostItem/PostItem";
+import styles from "./Home.module.css";
 
 export default function Home() {
   const [posts, setPosts] = useState([]);
@@ -25,16 +26,16 @@ export default function Home() {
     fetchPosts();
   }, []);
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>Error: {error}</p>;
+  if (loading) return <p className={styles.loading}>Loading...</p>;
+  if (error) return <p className={styles.error}>Error: {error}</p>;
 
   return (
-    <main>
-      <h1>Home</h1>
+    <div>
+      <h1 className={styles.title}>Home</h1>
       {posts.length === 0 ? (
-        <p>No posts yet</p>
+        <p className={styles.empty}>No posts yet</p>
       ) : (
-        <ul>
+        <ul className={styles.list}>
           {posts.map((post) => (
             <li key={post.id}>
               <PostItem post={post} />
@@ -42,6 +43,6 @@ export default function Home() {
           ))}
         </ul>
       )}
-    </main>
+    </div>
   );
 }
