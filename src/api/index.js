@@ -81,10 +81,10 @@ export const api = {
         throw new Error(error.message || "Failed to create comment");
       }
 
-      const comment = await res.json();
+      const data = await res.json();
       return {
-        ...comment,
-        createdAt: new Date(comment.createdAt),
+        ...data.comment,
+        createdAt: new Date(data.comment.createdAt),
       };
     },
   },
