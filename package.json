@@ -2,6 +2,8 @@
   "name": "blog-client",
   "private": true,
   "version": "0.0.0",
+  "description": "Public-facing blog client for reading posts and commenting, built with React and Vite",
+  "author": "Coleman Grustas",
   "type": "module",
   "scripts": {
     "dev": "vite",
