@@ -4,6 +4,7 @@ import { api } from "../../api";
 import { useAuth } from "../../hooks/useAuth";
 import Comment from "../Comment/Comment";
 import CommentForm from "../CommentForm/CommentForm";
+import styles from "./PostDetails.module.css";
 
 export default function PostDetails() {
   const { id } = useParams();
@@ -40,29 +41,35 @@ export default function PostDetails() {
     }
   }
 
-  if (error) return <p>Error: {error}</p>;
-  if (!post) return <p>Loading...</p>;
+  if (error) return <p className={styles.error}>Error: {error}</p>;
+  if (!post) return <p className={styles.loading}>Loading...</p>;
 
   return (
     <div>
       <article>
-        <h1>{post.title}</h1>
-        <p>{post.author.username}</p>
-        <time dateTime={post.createdAt.toISOString()}>
-          {post.createdAt.toLocaleDateString()}
-        </time>
-        <p>{post.content}</p>
+        <h1 className={styles.title}>{post.title}</h1>
+        <div className={styles.meta}>
+          <span>{post.author.username}</span>
+          <time dateTime={post.createdAt.toISOString()}>
+            {post.createdAt.toLocaleDateString()}
+          </time>
+        </div>
+        <p className={styles.content}>{post.content}</p>
       </article>
-      <section aria-label="Comments">
-        <h2>Comments</h2>
+      <section aria-label="Comments" className={styles.commentsSection}>
+        <h2 className={styles.commentsTitle}>Comments</h2>
         {token ? (
           <CommentForm onSubmit={handleCreateComment} />
         ) : (
-          <Link to="/login">Log in to comment</Link>
+          <Link to="/login" className={styles.loginPrompt}>
+            Log in to comment
+          </Link>
         )}
-        {post.comments.map((comment) => (
-          <Comment key={comment.id} comment={comment} />
-        ))}
+        <div className={styles.commentsList}>
+          {post.comments.map((comment) => (
+            <Comment key={comment.id} comment={comment} />
+          ))}
+        </div>
       </section>
     </div>
   );
