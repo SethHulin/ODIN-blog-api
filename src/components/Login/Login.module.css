@@ -17,11 +17,17 @@
   padding: var(--space-sm);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
+  transition: border-color 0.2s ease;
 }
 
 .input:focus {
   outline: none;
   border-color: var(--color-primary);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
 }
 
 .button {
@@ -31,10 +37,16 @@
   color: white;
   border: 1px solid var(--color-primary);
   border-radius: var(--radius-md);
+  transition: background-color 0.2s ease;
 }
 
 .button:hover {
   background-color: var(--color-primary-hover);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .error {
