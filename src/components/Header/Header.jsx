@@ -1,19 +1,28 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
+import styles from "./Header.module.css";
 
 export default function Header() {
   const { token, logout } = useAuth();
 
   return (
-    <header>
-      <Link to="/">Blog</Link>
-      <nav>
+    <header className={styles.header}>
+      <Link to="/" className={styles.brand}>
+        Blog
+      </Link>
+      <nav className={styles.nav}>
         {token ? (
-          <button onClick={logout}>Log Out</button>
+          <button onClick={logout} className={styles.logout}>
+            Log Out
+          </button>
         ) : (
           <>
-            <Link to="/login">Log In</Link>
-            <Link to="/register">Register</Link>
+            <Link to="/login" className={styles.link}>
+              Log In
+            </Link>
+            <Link to="/register" className={styles.link}>
+              Register
+            </Link>
           </>
         )}
       </nav>
