@@ -8,7 +8,6 @@ export default function PostItem({ post }) {
       <time dateTime={post.createdAt.toISOString()}>
         {post.createdAt.toLocaleDateString()}
       </time>
-      <p>{post.content}</p>
       <Link to={`/posts/${post.id}`}>Read More</Link>
     </article>
   );
