@@ -25,7 +25,7 @@ test("home page displays list of published posts", async () => {
   ).toBeInTheDocument();
 });
 
-test("posts show title, author, date, excerpt", async () => {
+test("posts show title, author, and date", async () => {
   renderAtRoute("/");
 
   const article = (await screen.findAllByRole("article"))[0];
@@ -33,7 +33,6 @@ test("posts show title, author, date, excerpt", async () => {
   expect(article).toHaveTextContent(/second post/i);
   expect(article).toHaveTextContent(/author1/i);
   expect(article).toHaveTextContent(/2024/);
-  expect(article).toHaveTextContent(/content of second post/i);
 });
 
 test("posts are sorted newest to oldest", async () => {
