@@ -38,3 +38,19 @@
 .logout:hover {
   background-color: var(--color-primary-hover);
 }
+
+@media (max-width: 480px) {
+  .header {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .nav {
+    gap: var(--space-sm);
+  }
+
+  .link,
+  .logout {
+    padding: var(--space-sm);
+    font-size: 0.875rem;
+  }
+}

@@ -11,3 +11,9 @@
   margin: 0 auto;
   padding: var(--space-lg);
 }
+
+@media (max-width: 480px) {
+  .main {
+    padding: var(--space-md);
+  }
+}
